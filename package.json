@@ -1,0 +1,25 @@
+{
+  "name": "@codeaustral-oss/brand-color-contrast-kit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency WCAG 2.2 AA/AAA + APCA contrast checker, 11-step brand shade generator, and SVG safe-zone previewer.",
+  "main": "calc.mjs",
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "keywords": [
+    "wcag",
+    "apca",
+    "color-contrast",
+    "brand-palette",
+    "tailwind",
+    "accessibility",
+    "logo"
+  ],
+  "license": "MIT",
+  "homepage": "https://codeaustral-oss.github.io/brand-color-contrast-kit/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeaustral-oss/brand-color-contrast-kit.git"
+  }
+}

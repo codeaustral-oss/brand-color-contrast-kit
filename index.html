@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brand Color Contrast Kit — WCAG 2.2, APCA & 11-Step Palette Generator</title>
+  <meta name="description" content="Free zero-dependency WCAG 2.2 AA/AAA and APCA Lc contrast checker, 11-step brand shade generator, SVG logo safe-zone previewer, and CSS/Tailwind token exporter." />
+  <link rel="canonical" href="https://codeaustral-oss.github.io/brand-color-contrast-kit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Brand Color Contrast Kit — WCAG 2.2, APCA & 11-Step Palette Generator" />
+  <meta property="og:description" content="Free zero-dependency WCAG 2.2 AA/AAA and APCA Lc contrast checker, 11-step brand shade generator, SVG logo safe-zone previewer, and CSS/Tailwind token exporter." />
+  <meta property="og:url" content="https://codeaustral-oss.github.io/brand-color-contrast-kit/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Brand Color Contrast Kit — WCAG 2.2, APCA & 11-Step Palette Generator" />
+  <meta name="twitter:description" content="Free zero-dependency WCAG 2.2 AA/AAA and APCA Lc contrast checker, 11-step brand shade generator, SVG logo safe-zone previewer, and CSS/Tailwind token exporter." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Brand Color Contrast Kit — WCAG 2.2, APCA & 11-Step Palette Generator", "description": "Free zero-dependency WCAG 2.2 AA/AAA and APCA Lc contrast checker, 11-step brand shade generator, SVG logo safe-zone previewer, and CSS/Tailwind token exporter.", "url": "https://codeaustral-oss.github.io/brand-color-contrast-kit/", "codeRepository": "https://github.com/codeaustral-oss/brand-color-contrast-kit", "applicationCategory": "DesignApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "CodeAustral", "url": "https://codeaustral.com/", "sameAs": ["https://logoahora.com/", "https://github.com/codeaustral-oss"]}}</script>
+  <style>
+    :root { --bg:#f7f7f5; --surface:#ffffff; --ink:#0e0e11; --muted:#52525b; --line:#e4e4e7; --pass:#15803d; --pass-bg:#dcfce7; --fail:#b91c1c; --fail-bg:#fee2e2; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; --sans:system-ui,-apple-system,Segoe UI,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:15px/1.55 var(--sans); background:var(--bg); color:var(--ink); }
+    main { max-width:1120px; margin:0 auto; padding:32px 20px 72px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:24px; }
+    h1 { font-size:clamp(26px,4vw,38px); letter-spacing:-0.03em; margin:0 0 6px; line-height:1.08; }
+    .sub { color:var(--muted); margin:0; max-width:66ch; }
+    .lang-btn { border:1px solid var(--ink); background:var(--surface); color:var(--ink); padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:600; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-bottom:22px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; }
+    .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+    label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); display:block; margin-bottom:4px; }
+    input[type="text"] { font:14px var(--mono); padding:8px 10px; border:1px solid var(--line); border-radius:8px; width:120px; }
+    input[type="color"] { width:44px; height:38px; border:1px solid var(--line); border-radius:8px; padding:2px; cursor:pointer; }
+    .specimen { border-radius:12px; padding:24px; border:1px solid var(--line); min-height:150px; display:flex; flex-direction:column; justify-content:space-between; }
+    .metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px; }
+    .metric { padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); }
+    .big { font:700 28px/1 var(--mono); }
+    .badge { display:inline-block; padding:3px 8px; border-radius:99px; font:700 12px var(--mono); margin-right:6px; margin-top:6px; }
+    .ok { background:var(--pass-bg); color:var(--pass); } .no { background:var(--fail-bg); color:var(--fail); }
+    .scale { display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px; margin-top:12px; }
+    .swatch { border-radius:10px; padding:12px 8px; font:600 12px var(--mono); border:1px solid rgba(0,0,0,0.08); text-align:center; cursor:pointer; }
+    .safe-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px; }
+    .safe-box { border-radius:10px; padding:22px; text-align:center; border:1px dashed rgba(128,128,128,0.5); font-weight:800; letter-spacing:-0.02em; font-size:20px; }
+    pre { background:#0e0e11; color:#f4f4f5; padding:14px; border-radius:10px; overflow:auto; font:12px/1.5 var(--mono); margin:10px 0 0; }
+    button.act { background:var(--ink); color:#fff; border:0; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; }
+    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--ink); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="t-title">Brand Color Contrast &amp; Palette Kit</h1>
+      <p class="sub" id="t-sub">WCAG 2.2 AA/AAA + APCA Lc contrast lab, 11-step brand shade generator, logo safe-zone previewer, and instant CSS/Tailwind tokens.</p>
+    </div>
+    <div>
+      <button class="lang-btn" id="langBtn" type="button">ES / EN</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <div class="row">
+        <div><label for="fgHex" id="l-fg">Foreground / Brand</label><div class="row" style="margin:0"><input type="color" id="fgPick" value="#1d4ed8" /><input type="text" id="fgHex" value="#1d4ed8" /></div></div>
+        <div><label for="bgHex" id="l-bg">Background</label><div class="row" style="margin:0"><input type="color" id="bgPick" value="#ffffff" /><input type="text" id="bgHex" value="#ffffff" /></div></div>
+        <div><label for="brandName" id="l-name">Brand Mark</label><input type="text" id="brandName" value="LOGOAHORA" style="width:140px" /></div>
+      </div>
+      <div class="row"><button class="act" id="swapBtn" type="button">Swap Colors</button></div>
+      <div class="specimen" id="specimen">
+        <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em" id="specHead">The quick brown fox crafts clear brand marks.</div>
+        <div style="font-size:14px;opacity:0.92" id="specBody">Body text (15px) must stay legible at arm's length on web, packaging, and mobile menus.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <label id="l-scores">Accessibility Audit</label>
+      <div class="metrics">
+        <div class="metric"><div style="font-size:12px;color:var(--muted)">WCAG 2.2 Ratio</div><div class="big" id="wcagRatio">6.70:1</div><div id="wcagBadges"></div></div>
+        <div class="metric"><div style="font-size:12px;color:var(--muted)">APCA Perceptual Lc</div><div class="big" id="apcaLc">Lc 76.2</div><div id="apcaBadges"></div></div>
+      </div>
+      <label style="margin-top:16px" id="l-safe">Logo Safe-Zone &amp; Surface Lockup</label>
+      <div class="safe-grid">
+        <div class="safe-box" id="safeLight">LOGO</div>
+        <div class="safe-box" id="safeDark">LOGO</div>
+        <div class="safe-box" id="safeBrand">LOGO</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-bottom:22px">
+    <div class="row" style="justify-content:space-between;margin-bottom:4px">
+      <label style="margin:0" id="l-scale">11-Step Brand Scale (50–950) — click any swatch to copy hex</label>
+      <button class="act" id="copyCss" type="button">Copy CSS Variables</button>
+    </div>
+    <div class="scale" id="scaleGrid"></div>
+    <pre id="tokenOut"></pre>
+  </section>
+
+  <footer>
+    <span>MIT Open Source · <a href="https://github.com/codeaustral-oss/brand-color-contrast-kit">GitHub Repo</a></span>
+    <span>Need vector logos &amp; complete brand kits? Try <a href="https://logoahora.com/">LogoAhora</a> · Built by <a href="https://codeaustral.com/">CodeAustral</a></span>
+  </footer>
+</main>
+<script type="module">
+import { wcagContrast, apcaContrast, generateBrandScale, exportTokens } from "./calc.mjs";
+const $ = (id) => document.getElementById(id);
+let lang = "en";
+const I18N = {
+  en: { title:"Brand Color Contrast & Palette Kit", sub:"WCAG 2.2 AA/AAA + APCA Lc contrast lab, 11-step brand shade generator, logo safe-zone previewer, and instant CSS/Tailwind tokens.", swap:"Swap Colors", copy:"Copy CSS Variables" },
+  es: { title:"Kit de Contraste y Paleta de Marca", sub:"Laboratorio WCAG 2.2 AA/AAA + APCA Lc, generador de 11 tonos de marca, vista de zona segura de logo y tokens CSS/Tailwind.", swap:"Invertir colores", copy:"Copiar variables CSS" }
+};
+function render() {
+  try {
+    const fg = $("fgHex").value.trim(), bg = $("bgHex").value.trim(), mark = $("brandName").value.trim() || "BRAND";
+    const w = wcagContrast(fg, bg), a = apcaContrast(fg, bg), scale = generateBrandScale(fg);
+    $("specimen").style.background = bg; $("specimen").style.color = fg;
+    $("wcagRatio").textContent = `${w.ratio}:1`;
+    $("wcagBadges").innerHTML = `<span class="badge ${w.aaNormal?'ok':'no'}">AA ${w.aaNormal?'PASS':'FAIL'}</span><span class="badge ${w.aaaNormal?'ok':'no'}">AAA ${w.aaaNormal?'PASS':'FAIL'}</span><span class="badge ${w.aaLarge?'ok':'no'}">Large ${w.aaLarge?'PASS':'FAIL'}</span>`;
+    $("apcaLc").textContent = `Lc ${a.lc}`;
+    $("apcaBadges").innerHTML = `<span class="badge ${a.passBody?'ok':'no'}">Body ${a.passBody?'PASS':'FAIL'}</span><span class="badge ${a.passLarge?'ok':'no'}">Display ${a.passLarge?'PASS':'FAIL'}</span>`;
+    $("safeLight").style.background = "#ffffff"; $("safeLight").style.color = fg; $("safeLight").textContent = mark;
+    $("safeDark").style.background = "#0e0e11"; $("safeDark").style.color = scale[2].hex; $("safeDark").textContent = mark;
+    $("safeBrand").style.background = fg; $("safeBrand").style.color = scale[5].recommendedInk; $("safeBrand").textContent = mark;
+    $("scaleGrid").innerHTML = scale.map(s => `<div class="swatch" data-hex="${s.hex}" style="background:${s.hex};color:${s.recommendedInk}"><div>${s.step}</div><div>${s.hex}</div></div>`).join("");
+    const tok = exportTokens(mark, scale);
+    $("tokenOut").textContent = tok.css + "
+
+// Tailwind theme.extend.colors
+" + tok.tailwind;
+  } catch {}
+}
+for (const [p, t] of [["fgPick","fgHex"],["bgPick","bgHex"]]) {
+  $(p).addEventListener("input", () => { $(t).value = $(p).value; render(); });
+  $(t).addEventListener("input", () => { if (/^#[0-9a-fA-F]{6}$/.test($(t).value)) $(p).value = $(t).value; render(); });
+}
+$("brandName").addEventListener("input", render);
+$("swapBtn").addEventListener("click", () => { const a=$("fgHex").value, b=$("bgHex").value; $("fgHex").value=$("fgPick").value=b; $("bgHex").value=$("bgPick").value=a; render(); });
+$("scaleGrid").addEventListener("click", (e) => { const sw = e.target.closest(".swatch"); if (sw) navigator.clipboard?.writeText(sw.dataset.hex); });
+$("copyCss").addEventListener("click", () => { navigator.clipboard?.writeText($("tokenOut").textContent); });
+$("langBtn").addEventListener("click", () => {
+  lang = lang === "en" ? "es" : "en";
+  $("t-title").textContent = I18N[lang].title; $("t-sub").textContent = I18N[lang].sub;
+  $("swapBtn").textContent = I18N[lang].swap; $("copyCss").textContent = I18N[lang].copy;
+});
+render();
+</script>
+</body>
+</html>
