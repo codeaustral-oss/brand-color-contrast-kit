@@ -27,3 +27,16 @@ test("Brand scale emits 11 Tailwind stops and valid CSS/JSON tokens", () => {
   assert.ok(tok.css.includes("--acme-blue-500: #2563eb;"));
   assert.ok(JSON.parse(tok.tailwind)["acme-blue"]["500"] === "#2563eb");
 });
+
+test("Logo contrast preserves displayed ratios without rounding up WCAG grades", () => {
+  const base = generateBrandScale("#767776")[5];
+  const light = wcagContrast(base.hex, "#ffffff");
+  const dark = wcagContrast(base.hex, "#0e0e11");
+  assert.equal(base.onWhite, 4.5);
+  assert.equal(base.onWhite, light.ratio);
+  assert.equal(base.onDark, dark.ratio);
+  assert.equal(light.aaNormal, false);
+  assert.equal(light.aaaLarge, false);
+  assert.equal(light.grade, "AA-Large");
+  assert.equal(generateBrandScale("#000")[5].onWhite, 21);
+});

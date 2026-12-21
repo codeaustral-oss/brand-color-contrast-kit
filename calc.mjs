@@ -28,9 +28,9 @@ export function wcagContrast(fgHex, bgHex) {
   const l1 = relativeLuminance(parseHex(fgHex));
   const l2 = relativeLuminance(parseHex(bgHex));
   const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
-  const ratio = Number(((hi + 0.05) / (lo + 0.05)).toFixed(2));
+  const ratio = (hi + 0.05) / (lo + 0.05);
   return {
-    ratio,
+    ratio: Number(ratio.toFixed(2)),
     aaNormal: ratio >= 4.5,
     aaLarge: ratio >= 3.0,
     aaaNormal: ratio >= 7.0,
